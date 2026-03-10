@@ -7,7 +7,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, fil
 
 logging.basicConfig(level=logging.INFO)
 
-TOKEN    = os.environ.get("BOT_TOKEN", "8792979006:AAFaQXpxgrj3ke7DMZogRqu2gGbpBCrlCrk")
+TOKEN    = os.environ.get("BOT_TOKEN")  # задаётся через переменные окружения на сервере
 OWNER_ID = 277398871   # ты — всегда получаешь заказы
 ADMIN_ID = 277398871   # заменить на ID админа когда будет
 
@@ -113,6 +113,8 @@ async def recent_orders(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(format_order(o), parse_mode="Markdown")
 
 def main():
+    if not TOKEN:
+        raise ValueError("❌ BOT_TOKEN не задан! Добавь в переменные окружения.")
     app = ApplicationBuilder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("stats", stats))
